@@ -15,12 +15,19 @@ What must stay true about this builder, one row per claim, each bound to the hol
 | No test opens a connection to a host beyond this machine. | `tests/setup.ts` "refused a connection" | impossible |
 | No comment in the tree defers work with a marker. | `eslint.config.js` "no-warning-comments" | impossible |
 | No tracked text file carries an invisible character, a generated file apart. | `scripts/audit-docs.mjs` "checkInvisible" | impossible |
+| No tracked text file holds a byte outside UTF-8, a generated file apart. | `scripts/audit-docs.mjs` "checkEncoding" | impossible |
 | A word spelled in the other variety in living prose is named on every run where codespell is installed. | `scripts/audit-docs.mjs` "en-GB_to_en-US" | advised |
 | No suite replaces a collaborator by patching a module's internals. | `scripts/audit-docs.mjs` "module mocking is banned" | impossible |
-| An upstream entry carries no address, URL, email or absolute path. | `scripts/audit-docs.mjs` "checkUpstream" | impossible |
+| An upstream entry carries no address, URL, email or absolute path, and no paragraph of one opens by saying what wrote it. | `scripts/audit-docs.mjs` "checkUpstream" | impossible |
+| A record of this builder's own names the commit it is aligned to, the files its style carries verbatim stand as that alignment left them, and the alignment is within the horizon or postponed in writing by an entry that names that commit. | `scripts/audit-docs.mjs` "checkAlignment" | impossible |
+| The upstream file stays in the tree while the last commit carries the style's records. | `scripts/audit-docs.mjs` "checkUpstreamKept" | impossible |
 | Every install script the manifest approves belongs to a package the lock installs, at the version the lock installs. | `scripts/audit-docs.mjs` "checkApprovedScripts" | impossible |
 | An edition below the snapshot holds no path the workshop withholds, and its silent version names nothing of the style. | `scripts/cut-edition.mjs` "proveSilent" | listed cases |
 | A file stripped for an edition differs from its source in comments and docstrings alone. | `scripts/cut-edition.mjs` "proveStrips" | listed cases |
+| A file that may be run and a symbolic link are still that in an edition committed as its cut says. | `scripts/cut-edition.mjs` "proveKinds" | listed cases |
+| A save moves no branch and changes neither the index nor a file of the tree it saves. | `scripts/save-work.mjs` "proveUntouched" | listed cases |
+| A save's branch that another hand has moved is never moved again by the session that made it. | `scripts/save-work.mjs` "proveOtherHands" | listed cases |
+| Work brought back on another machine is the work that was saved. | `scripts/save-work.mjs` "proveBroughtBack" | listed cases |
 | An imported file that is not a portfolio export is refused with a readable reason, and nothing is kept. | `tests/src/entities/portfolio/source.test.ts` "throws readable errors for invalid JSON and wrong formats" | listed cases |
 | A stored portfolio that fails the contract reads as no portfolio instead of throwing. | `tests/src/entities/portfolio/source.test.ts` "ignores a malformed stored payload instead of throwing" | listed cases |
 | A snapshot the site actually exported passes the contract this side validates against. | `tests/src/entities/portfolio/real-snapshot.test.ts` "satisfies the contract this side validates against" | listed cases |

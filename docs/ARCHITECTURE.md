@@ -65,7 +65,8 @@ epitoma/
 ├── scripts/                    # Tracked repository tooling
 │   ├── audit-docs.mjs          # The docs audit; the gate's Docs command
 │   ├── audit-docs-selftest.mjs # Proves every rule of the audit against a planted defect
-│   └── cut-edition.mjs         # The edition tool; cuts the tree a public repository receives
+│   ├── cut-edition.mjs         # The edition tool; cuts the tree a public repository receives
+│   └── save-work.mjs           # The save tool; keeps unfinished work where it outlives the machine
 │
 ├── docs/                       # Technical documentation (indexed in AGENTS.md)
 │
@@ -187,14 +188,20 @@ runs. And no request leaves the loopback, `tests/setup.ts` refusing any connecti
 host before its socket opens and a test that must reach a host naming it in the open, because
 an adapter that resolves its credentials from the environment is a working adapter on a
 machine that has them. The suite runs in a shuffled order under a seed the run prints, so a
-test that leans on its neighbor fails on the day it is written.
+test that leans on its neighbor fails on the day it is written. `vite.config.ts` gives a case a
+minute, because a case ends as soon as it is done, so the long limit costs a passing suite
+nothing and a short one fails a sound suite on a busy machine.
 
-The 8 suites here are characterization and unit tests over the resume service, its headings,
-pagination, and region presets, the portfolio source, a real snapshot, the export parity, and
-the month library. They contain no module mocking at all, which is what made adopting the rule
-a description of existing practice rather than a migration. The reasoning is recorded in
+The suites here are characterization and unit tests over the resume service, its headings,
+pagination, and region presets, the portfolio source, a real snapshot, the export parity, the
+sanitizer, and the month library. The reasoning behind the rules is recorded in
 [decision 0009, Adopt the style's test contract](decisions/0009-adopt-the-styles-test-contract.md),
-and the rule itself is owned by the style.
+and the rules themselves are owned by the style.
+
+The workflow runs the suite as one job a share, beside the check job, through the test runner's
+own `--shard`, and its list holds one share here. A share is added while the slowest test job
+still outlasts the check job and no further, since past that point it buys only its own setup.
+The times come from this repository's own runs, and the record of the change states them.
 
 ## Exemplars
 

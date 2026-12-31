@@ -42,7 +42,7 @@ Triggers are bidirectional. The file appears when its trigger appears and is rem
 | `.codespellignore` | The spelling advisory names a real term of this project's domain. One word per line, the project's own list from adoption on and never recopied at re-alignment; the docs audit passes it to codespell when it exists. |
 | `.dockerignore` | A `Dockerfile` exists. |
 | `CHANGELOG.md` | The project is a versioned package that consumers upgrade through (see CONVENTIONS.md). This builder versions no releases, so it carries none. |
-| `.github/workflows/` | The project checks or deploys through GitHub Actions; `ci.yml` runs the check ladder on every push and `deploy.yml` publishes the demo to Pages. |
+| `.github/workflows/` | The project checks or deploys through GitHub Actions; `ci.yml` runs the check ladder on every push and never for a branch under `save/`, and `deploy.yml` publishes the demo to Pages. |
 | `util_resources/` | The repository carries tracked assets. `readme/` holds every image the repository embeds (today the README's logo plaque), and nothing references an image from anywhere else. Further purpose-named subfolders may be added as new asset kinds arise, each under the same trigger logic: it exists only while something uses it. App assets served to visitors (`public/`, `src/assets/`) are build inputs, not repository assets, and stay where the bundler expects them. |
 | `edition/` | The project publishes editions and has something of its own for them, a path to withhold listed in `withheld.txt` or a file the public receives in another form under `overlay/`. The editions document governs both. |
 
