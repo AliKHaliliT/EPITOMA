@@ -258,3 +258,39 @@ describe("list and refused", () => {
     expect(ResumeService.refused()).toEqual([]);
   });
 });
+
+describe("a description kept since the editor broke its spaces", () => {
+  const described = (description: string): ResumeDocument => {
+    const doc = ResumeService.createDocument("resume", NOW, SNAPSHOT);
+    const [section, ...rest] = doc.sections;
+    return { ...doc, sections: [{ ...section, entries: [{ id: "x", title: TITLE, description }] }, ...rest] };
+  };
+  // A title is plain text, so an entity spelled out in one is what its owner typed.
+  const TITLE = "Writing&nbsp;HTML";
+  const first = (doc: ResumeDocument) => doc.sections[0].entries[0].description;
+  const BROKEN = '<p>Kept&nbsp;the&nbsp;<a href="https://example.com/a b">harbor&nbsp;light</a>.</p>';
+  const MENDED = '<p>Kept the <a href="https://example.com/a b">harbor light</a>.</p>';
+
+  it("reads back with its spaces from the browser's store", () => {
+    ResumeService.saveAll([described(BROKEN)]);
+    expect(first(ResumeService.list()[0])).toBe(MENDED);
+    expect(ResumeService.list()[0].sections[0].entries[0].title).toBe(TITLE);
+  });
+
+  it("reads back with its spaces from an exported file, which arrives as a copy", () => {
+    expect(first(ResumeService.cloneDocument(described(BROKEN), NOW))).toBe(MENDED);
+  });
+
+  it("keeps a non-breaking space its author put among ordinary ones", () => {
+    ResumeService.saveAll([described("<p>Took 16&nbsp;MP photos.</p>")]);
+    expect(first(ResumeService.list()[0])).toBe("<p>Took 16&nbsp;MP photos.</p>");
+  });
+
+  it("reads a document of an odd shape as it stands, and the ones beside it", () => {
+    const odd = [{ id: "odd" }, { id: "odder", sections: [{ id: "s" }] }, null];
+    localStorage.setItem("os_resumes", JSON.stringify([...odd, described(BROKEN)]));
+    expect(ResumeService.list().slice(0, 3)).toEqual(odd);
+    expect(first(ResumeService.list()[3])).toBe(MENDED);
+    expect(ResumeService.refused()).toEqual([]);
+  });
+});

@@ -12,6 +12,8 @@ What must stay true about this builder, one row per claim, each bound to the hol
 | Nothing in product code prints to the console. | `eslint.config.js` "no-console" | impossible |
 | No raw palette class ships. | `scripts/audit-docs.mjs` "raw palette class" | impossible |
 | Description HTML reaches the preview with no script, event handler, or `javascript:` link left in it. | `tests/src/shared/lib/sanitize.test.ts` "drops a script a record's markup carries" | listed cases |
+| A description nobody touched in its editor is kept as it was written. | `tests/src/shared/ui/ResumeRichTextEditor.test.tsx` "says nothing while nobody has touched the text it opened" | listed cases |
+| A description reaches the sheet with spaces its lines can break at. | `tests/src/shared/ui/ResumeRichTextEditor.test.tsx` "hands over typed words with spaces a line can break at" | listed cases |
 | No test opens a connection to a host beyond this machine. | `tests/setup.ts` "refused a connection" | impossible |
 | No comment in the tree defers work with a marker. | `eslint.config.js` "no-warning-comments" | impossible |
 | No tracked text file carries an invisible character, a generated file apart. | `scripts/audit-docs.mjs` "checkInvisible" | impossible |

@@ -138,7 +138,9 @@ the printed page ends. A toolbar above the sheet reads out the format and the li
 count.
 
 Entry descriptions are HTML (alignment and underline survive, which Markdown cannot
-represent), edited via `ResumeRichText` and seeded from Markdown through Showdown.
+represent), edited via `ResumeRichText` and seeded from Markdown through Showdown. The
+editor hands over only what a person changed, with ordinary spaces, and a description kept
+from the time it wrote non-breaking ones is mended as it is read.
 `preview/ResumePreview.tsx` renders the A4 page; `previewStyles.ts` maps a `ResumeStyle` to
 CSS. The `.resume-page` is an always-white document, deliberately independent of the app
 theme tokens.
@@ -194,7 +196,7 @@ nothing and a short one fails a sound suite on a busy machine.
 
 The suites here are characterization and unit tests over the resume service, its headings,
 pagination, and region presets, the portfolio source, a real snapshot, the export parity, the
-sanitizer, and the month library. The reasoning behind the rules is recorded in
+description editor, the sanitizer, and the month library. The reasoning behind the rules is recorded in
 [decision 0009, Adopt the style's test contract](decisions/0009-adopt-the-styles-test-contract.md),
 and the rules themselves are owned by the style.
 

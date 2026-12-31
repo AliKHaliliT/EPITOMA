@@ -35,6 +35,17 @@ export interface RefusedCopy {
 // nothing saved, leaves the list, so the builder only ever names a live problem.
 const refusals = new Map<string, RefusedCopy>();
 
+// The description editor used to write every space of a text as a non-breaking
+// one, and no line can break at those. Such a text holds no ordinary space
+// between its words, so it is told by that and given its spaces back, while a
+// non-breaking space its author put among ordinary ones stays.
+const withSpaces = (html: string): string =>
+  / /.test(html.replace(/<[^>]*>/g, "")) ? html : html.replaceAll("&nbsp;", " ");
+
+// Mends each description while a kept document is parsed, whatever the shape around it.
+const mend = (key: string, value: unknown): unknown =>
+  key === "description" && typeof value === "string" ? withSpaces(value) : value;
+
 let idSeq = 0;
 const newId = (now: number) => `doc-${now}-${idSeq++}`;
 
@@ -122,7 +133,7 @@ export const ResumeService = {
     }
     if (!stored) return [];
     try {
-      const docs = JSON.parse(stored);
+      const docs = JSON.parse(stored, mend);
       if (!Array.isArray(docs)) throw new TypeError("The saved store is not a list of documents.");
       return docs;
     } catch (e) {
@@ -229,7 +240,7 @@ export const ResumeService = {
   cloneDocument(src: ResumeDocument, nowIso: string): ResumeDocument {
     const now = new Date(nowIso).getTime() || 0;
     return {
-      ...structuredClone(src),
+      ...(JSON.parse(JSON.stringify(src), mend) as ResumeDocument),
       id: newId(now),
       name: `${src.name} (copy)`,
       createdAt: nowIso,
