@@ -27,7 +27,6 @@
     "declaration": "",
     "languages": "Common: Fluent\nElvish: Conversational\nDraconic\n",
     "skills": "Software Artifice: Runic Script, Golem Logic, Clockwork Patterns\nCloud & Sky Magic: Stormbinding, Aether Currents, Skyward Wards\nData & Lore: Ley-Line Analysis, Knowledge Grimoires\nGeospatial Divination: Realm Scrying, Star Cartography\nWandcraft: Whittling, Core Binding\n",
-    "now": "",
     "uses": "A demo of the optional setup notes. Markdown works here: **bold**, `code`,\nand lists.\n\n- Workbench: oak, scarred, third-hand\n- Familiar: a moth who judges silently\n",
     "type": "settings",
     "tags": [],
